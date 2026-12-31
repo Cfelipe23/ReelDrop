@@ -1,0 +1,13 @@
+DESCARGAR REELS  1.0.0  |  Windows 10 y 11 x64
+
+1. Extrae todo el ZIP en Documentos o en otra carpeta donde puedas guardar archivos.
+2. Abre Descargar Reels.exe. Conserva la carpeta runtime junto al programa.
+3. Pega un enlace o usa Abrir TXT. Pulsa Iniciar.
+
+Ejemplo de lista (sustituye los enlaces por los tuyos)
+[https://www.instagram.com/reel/ABC/]
+[https://www.instagram.com/p/XYZ/]
+
+Los videos quedan en Reels y los enlaces /p/ en posts.txt junto al programa.
+Para actualizar, extrae la nueva version en otra carpeta y conserva tus archivos.
+Usa solo contenido que tengas permiso de descargar.

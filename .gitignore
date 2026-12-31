@@ -1,0 +1,13 @@
+/target/
+/dist/
+/Reels/
+*.txt
+!LEEME.txt
+!requirements.txt
+*.exe
+*.dll
+*.zip
+*.pyc
+__pycache__/
+.venv/
+.env*
