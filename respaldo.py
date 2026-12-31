@@ -1,9 +1,10 @@
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(os.getenv("REELDROP_DATA", Path(__file__).resolve().parent))
 
 
 def download(url):

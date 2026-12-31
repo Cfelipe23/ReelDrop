@@ -1,12 +1,12 @@
-﻿# Descargar Reels
+# ReelDrop
 
 Aplicación portátil en español para guardar Reels públicos de Instagram en Windows 10 y 11 de 64 bits. Permite procesar una lista y guardar aparte los enlaces de publicaciones.
 
 ## Descarga e inicio
 
-1. En **Releases**, abre la versión más reciente y descarga **Reels-Windows-x64.zip** en **Assets**. El ZIP marcado «Source code» contiene solo el código.
-2. Haz clic derecho en el ZIP y selecciona **Extraer todo**. Elige una carpeta donde puedas escribir.
-3. Abre **Descargar Reels.exe** dentro de la carpeta extraída. Incluye Python y yt-dlp. Mantén juntos los archivos.
+1. En **Releases**, abre la versi?n m?s reciente y descarga **ReelDrop.exe** en **Assets**.
+2. Haz doble clic. La primera vez se preparan los componentes en %LOCALAPPDATA%/ReelDrop.
+3. Los datos se guardan en Documentos/ReelDrop. El ZIP opcional guarda los datos junto al programa.
 4. Pega un enlace o pulsa **Abrir TXT** y después **Iniciar**.
 
 ## Ejemplo de lista
@@ -18,7 +18,7 @@ Guarda el texto en UTF-8. Sustituye los códigos del ejemplo por enlaces reales.
 [https://www.instagram.com/p/XYZ/]
 ~~~
 
-Si usas corchetes, solo se lee su contenido. También puedes pegar enlaces simples separados por saltos de línea. **Usar lista.txt** abre el archivo junto al programa.
+Si usas corchetes, solo se lee su contenido. También puedes pegar enlaces simples separados por saltos de línea. **Usar lista.txt** abre el archivo de la carpeta de datos.
 
 - **Abrir videos** muestra la subcarpeta Reels. Se conservan los archivos existentes.
 - **Ver posts** abre posts.txt. Los enlaces /p/ se registran tal como se reciben, incluidos sus parámetros. No compartas este archivo si contiene información privada.
@@ -43,6 +43,7 @@ cargo test --locked
 cargo build --release --locked
 python build.py
 python verify.py
+python single.py
 ~~~
 
 El ZIP y su suma SHA-256 aparecen en dist. Sin el binario de Rust, build.py empaqueta el motor Python. Para repetir la compilación mueve la carpeta dist anterior fuera del proyecto. La verificación utiliza datos temporales y no descarga contenido real.

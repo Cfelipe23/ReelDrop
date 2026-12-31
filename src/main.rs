@@ -39,6 +39,9 @@ fn download(url: &str) -> Result<(), String> {
         .with_file_name("Reels");
     println!("Carpeta de destino: {}", folder.display());
     let bundled = folder.with_file_name("runtime").join("python.exe");
+    let folder = env::var_os("REELDROP_DATA")
+        .map(|d| std::path::PathBuf::from(d).join("Reels"))
+        .unwrap_or(folder);
     let python = if bundled.is_file() {
         bundled
     } else {
@@ -75,7 +78,9 @@ fn entries(text: &str) -> Vec<&str> {
 }
 
 fn process(source: &str) -> io::Result<bool> {
-    let base = env::current_exe()?.with_file_name("lista.txt");
+    let base = env::var_os("REELDROP_DATA")
+        .map(|d| std::path::PathBuf::from(d).join("lista.txt"))
+        .unwrap_or(env::current_exe()?.with_file_name("lista.txt"));
     let source = source
         .trim_start_matches('\u{feff}')
         .trim()

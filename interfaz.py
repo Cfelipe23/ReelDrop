@@ -1,4 +1,4 @@
-﻿import os
+import os
 import re
 import subprocess
 import sys
@@ -6,10 +6,11 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
 
-base = Path(__file__).resolve().parent
+app = Path(__file__).resolve().parent
+base = Path(os.getenv("REELDROP_DATA", app))
 root = tk.Tk()
 root.withdraw()
-root.title("Descargar Reels")
+root.title("ReelDrop")
 root.configure(bg="white", padx=26, pady=20)
 root.minsize(650, 550)
 ink, muted, blue = "#162338", "#465972", "#244AC3"
@@ -66,8 +67,8 @@ def extract(text):
 
 
 def run_link(link):
-    exe = base / "DescargarReel.exe"
-    cmd = [str(exe)] if exe.exists() else [str(Path(sys.executable).with_name("python.exe")), str(base / "respaldo.py")]
+    exe = app / "DescargarReel.exe"
+    cmd = [str(exe)] if exe.exists() else [str(Path(sys.executable).with_name("python.exe")), str(app / "respaldo.py")]
     return subprocess.Popen(cmd + [link], cwd=base, creationflags=subprocess.CREATE_NO_WINDOW,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
